@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-5P7CLMZXV0"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-5P7CLMZXV0');
+  </script>
+
+  <title>Targetle — guess the climate-pledge gap</title>
+  <meta name="description" content="Estimate how far a mystery country's 2024 emissions stray from its linear path to its 2030 Paris Agreement target." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css?v=2" />
+</head>
+<body>
+  <div id="app">
+    <header class="header">
+      <h1 class="title">Targetle</h1>
+      <p class="tagline">Is this country on track for its 2030 climate pledge?</p>
+    </header>
+
+    <!-- Loading -->
+    <div id="loading" class="loading">
+      <div class="spinner"></div>
+      <p>Loading climate data…</p>
+    </div>
+
+    <!-- Game -->
+    <main id="game" class="hidden">
+      <div class="game-bar">
+        <span id="puzzle-label" class="puzzle-label"></span>
+        <button id="howto-toggle" class="link-btn" aria-expanded="false">How to play</button>
+      </div>
+
+      <div id="howto" class="howto hidden">
+        <p>A mystery country is drawn. You see its greenhouse-gas (GHG) emissions from
+        <strong>1990–2015</strong>, its <strong>2030</strong> Paris-Agreement target, and a stylized
+        <strong>glide-path</strong> for how emissions should develop each year to hit that target.</p>
+        <p>Judge how its <strong>2024</strong> emissions compare with that glide-path, in
+        <strong>percentage points</strong>: <em>on track = 0</em>, <em>off-track = positive</em>
+        (behind the pledge), <em>ahead of schedule = negative</em>. As you move the slider, a marker
+        on the chart shows what your guess implies.</p>
+        <p>You get <strong>4 guesses</strong>; land within <strong>±2 points</strong> to win.
+        Each miss reveals a new clue — read the chart to refine your next guess. The slider
+        runs <em>green</em> (below the path, ahead) to <em>red</em> (above, behind).</p>
+      </div>
+
+      <!-- Chart -->
+      <section class="chart-container">
+        <canvas id="chart" aria-label="Emissions trajectory chart"></canvas>
+      </section>
+
+      <!-- Descriptive sentence clue (revealed at guess 2) -->
+      <p id="clue-sentence" class="clue-sentence hidden"></p>
+
+      <!-- Guess area -->
+      <section id="guess-area" class="guess-area">
+        <div class="guess-counter" id="guess-counter">Guess 1 of 4</div>
+
+        <div class="slider-row">
+          <span class="slider-end">−90</span>
+          <input type="range" id="guess-slider" class="guess-slider"
+                 min="-90" max="90" step="0.5" value="0"
+                 aria-label="Percentage points above or below the compliance path" />
+          <span class="slider-end">+90</span>
+        </div>
+
+        <div class="input-row">
+          <div class="number-wrap">
+            <input type="number" id="guess-number" class="guess-number"
+                   min="-90" max="90" step="0.1" value="0"
+                   aria-label="Guess in percentage points" />
+            <span class="unit">pp</span>
+          </div>
+          <button id="guess-btn" class="guess-btn">Submit guess</button>
+        </div>
+
+        <p id="feedback" class="feedback"></p>
+      </section>
+
+      <!-- Guess history -->
+      <ul id="history" class="history"></ul>
+
+      <!-- Result -->
+      <section id="result-panel" class="result-panel hidden">
+        <p id="result-message" class="result-message"></p>
+        <div class="result-actions">
+          <button id="share-btn" class="share-btn hidden">Share result</button>
+          <button id="next-btn" class="share-btn hidden">Next country →</button>
+        </div>
+        <p id="share-copied" class="share-copied hidden">Copied to clipboard!</p>
+      </section>
+
+      <!-- About -->
+      <div class="about-section">
+        <button id="about-toggle" class="about-toggle">About &amp; data</button>
+        <div id="about-content" class="about-content hidden">
+          <h2>About Targetle</h2>
+          <p>Targetle is a daily guessing game about international climate policy.</p>
+          <p>Through the 2015 Paris Agreement on Climate Change, national governments made promises
+          about how they would control their greenhouse gas (GHG) pollution up to 2030 to combat
+          global climate change. But reducing GHG emissions is hard — it requires transforming
+          energy and economic systems, which can disrupt industries and communities. These targets
+          are also due far into the future, perhaps when different governments will be in charge of
+          seeing them to completion, and under international climate law there are no obligations for
+          governments to meet their targets, nor punishments for failing to do so. Are these targets
+          just hot air?</p>
+          <p>Your job is to evaluate whether a country is on track to meet its target. You'll see its
+          GHG emissions from 1990 to 2015, its 2030 climate target, plus a stylized
+          <strong>glide-path</strong> for how emissions should develop annually to meet that target.
+          Using the slider, select whether you think a country is <strong>on track</strong>
+          (0 percentage points), <strong>off-track</strong> (positive percentage points), or
+          <strong>ahead of schedule</strong> (negative percentage points) to meet its target. If
+          you're within 2 percentage points, you win.</p>
+          <h3>Hints</h3>
+          <p>If your first guess isn't in that range, you'll learn some more information about the
+          country:</p>
+          <ul>
+            <li><strong>Guess 2:</strong> the country's income group, regime type and world region.</li>
+            <li><strong>Guess 3:</strong> a forecast for 2016–2030 of how national GHG emissions were
+            expected to develop absent additional climate policy.</li>
+            <li><strong>Guess 4:</strong> the country's actual emissions for 2016–2021.</li>
+          </ul>
+          <p>Use this information to revise your guess.</p>
+          <h3>Data</h3>
+          <ul>
+            <li>Observed emissions: <a href="https://edgar.jrc.ec.europa.eu/dataset_ghg80" target="_blank" rel="noopener">EDGAR v8</a>.</li>
+            <li>NDC targets, current to 2021 (COP26). For countries with unconditional and conditional
+            targets, these are averaged into a single target: <a href="https://unfccc.int/NDCREG" target="_blank" rel="noopener">UNFCCC NDC Registry</a>.</li>
+            <li>Forecasted emissions: <a href="https://www.nature.com/articles/s43247-024-01288-9" target="_blank" rel="noopener">Vashold &amp; Crespo Cuaresma (2024)</a>.</li>
+            <li>Income groups: <a href="https://databank.worldbank.org/source/world-development-indicators" target="_blank" rel="noopener">World Bank</a>.
+            Regime type: <a href="https://www.v-dem.net/" target="_blank" rel="noopener">Varieties of Democracy</a> (electoral-democracy index &gt; 0.5 = democracy).</li>
+          </ul>
+        </div>
+      </div>
+
+      <footer class="footer">
+        <p>A game designed by <a href="https://www.samsrowan.com" target="_blank" rel="noopener">Sam Rowan</a> · <span id="footer-mode"></span></p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script type="module" src="js/app.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -)",
+      "Bash(python3 build/build_data.py)",
+      "Bash(python3 -m http.server 8123)",
+      "Bash(curl -s -o /dev/null -w \"index.html: %{http_code}\\\\n\" http://localhost:8123/index.html)",
+      "Bash(curl -s -o /dev/null -w \"targets.json: %{http_code}\\\\n\" http://localhost:8123/json/targets.json)",
+      "Bash(curl -s -o /dev/null -w \"app.js: %{http_code}\\\\n\" http://localhost:8123/js/app.js)",
+      "Bash(pkill -f \"http.server 8123\")",
+      "mcp__Claude_Preview__preview_start",
+      "mcp__visualize__read_me",
+      "mcp__visualize__show_widget",
+      "Bash(curl -s -o /dev/null -w \"index.html  -> %{http_code}\\\\n\" http://localhost:8000/index.html)",
+      "Bash(curl -s -o /dev/null -w \"targets.json -> %{http_code}\\\\n\" http://localhost:8000/json/targets.json)",
+      "Bash(curl -s -o /dev/null -w \"app.js      -> %{http_code}\\\\n\" http://localhost:8000/js/app.js)"
+    ]
+  }
+}
